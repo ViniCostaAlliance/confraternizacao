@@ -1,0 +1,125 @@
+<!--
+LANDING PAGE FINAL: Confirmação de Presença (nome, e-mail, setor, data de nascimento).
+Colar em Landing Pages > lápis > Source.
+  [x] Capture Submitted Data   -> MARCADO
+  [ ] Capture Passwords        -> DESMARCADO
+  Redirect to: http://SEU-IP/static/confirmacao.html
+LGPD: a data de nascimento NÃO é enviada; no relatório aparece só nascimento_status = "preenchido".
+-->
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmação de Presença - Festa de Confraternização 18/12</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #242424;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 45% 35% at 10% 5%, rgba(170, 230, 200, .8) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 35% at 90% 5%, rgba(160, 220, 225, .85) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 45% at 5% 85%, rgba(140, 195, 250, .8) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 45% at 95% 90%, rgba(185, 235, 210, .75) 0%, transparent 70%),
+      #dcefee;
+    background-attachment: fixed;
+  }
+  input, button { font-family: inherit; }
+  .page { max-width: 848px; margin: 0 auto; padding: 70px 24px 60px; }
+  .card {
+    border-radius: 12px; padding: 40px 48px 44px;
+    background: linear-gradient(170deg, rgba(240,246,250,.96) 0%, rgba(243,248,248,.96) 40%, rgba(240,247,246,.96) 100%);
+    box-shadow: 0 4px 18px rgba(30, 80, 90, .12);
+  }
+  .card h1 { font-size: 28px; font-weight: 600; line-height: 1.3; margin: 0 0 20px; color: #242424; }
+  .desc { font-size: 15px; line-height: 1.8; color: #242424; margin: 0; }
+  .req-note { font-size: 15px; margin: 16px 0 4px; color: #242424; }
+  .req-note span, .q-title .req { color: #c4314b; }
+  .q { padding: 26px 0 0; }
+  .q-title { font-size: 16px; margin-bottom: 14px; color: #242424; }
+  .q-title .req { margin-left: 4px; }
+  .q input {
+    display: block; width: calc(100% - 20px); margin-left: 20px; border: 1px solid transparent; border-radius: 4px;
+    background: #fff; padding: 7px 12px; height: 36px; font-size: 15px; color: #242424;
+  }
+  .q input::placeholder { color: #616161; }
+  .q input:hover { border-color: #c8c8c8; }
+  .q input:focus { outline: none; border-color: transparent; border-bottom: 2px solid #03787c; }
+  .err { color: #c4314b; font-size: 13px; min-height: 16px; margin: 6px 0 0 20px; }
+  .btn { margin-top: 26px; background: #03787c; color: #fff; border: 0; border-radius: 6px; padding: 0 20px; height: 40px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: #026467; }
+  .note { font-size: 13px; color: #424242; margin-top: 24px; }
+  @media (max-width: 700px) {
+    .page { padding: 32px 12px; }
+    .card { padding: 32px 22px 40px; }
+    .card h1 { font-size: 28px; }
+    .desc, .req-note { font-size: 16px; }
+    .q-title { font-size: 18px; }
+    .q input { width: 100%; margin-left: 0; font-size: 17px; }
+    .err { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="page">
+  <form class="card" id="gp-form" method="POST" action="">
+    <h1>Confirmação de Presença - Festa de Confraternização 18/12</h1>
+    <p class="desc"><strong>Atenção:</strong> mesmo que você já tenha confirmado presença, é obrigatório confirmar novamente. Estamos fechando a lista final de convidados da Festa de Confraternização (18/12, sexta-feira, período da tarde) e as confirmações anteriores foram canceladas. Preencha este formulário HOJE para garantir sua vaga. Quem não confirmar ficará fora da lista.</p>
+    <div class="req-note"><span>*</span> Obrigatória</div>
+
+    <div class="q">
+      <div class="q-title">1. Nome completo <span class="req">*</span></div>
+      <input type="text" name="nome" id="f-nome" placeholder="Insira sua resposta">
+    </div>
+
+    <div class="q">
+      <div class="q-title">2. E-mail corporativo <span class="req">*</span></div>
+      <input type="email" name="email" id="f-email" placeholder="Insira sua resposta">
+    </div>
+
+    <div class="q">
+      <div class="q-title">3. Setor / departamento <span class="req">*</span></div>
+      <input type="text" name="setor" id="f-setor" placeholder="Insira sua resposta">
+    </div>
+
+    <div class="q">
+      <div class="q-title">4. Data de nascimento <span class="req">*</span></div>
+      <!-- sem "name": a data digitada não é enviada -->
+      <input type="text" id="f-nasc" inputmode="numeric" maxlength="10" placeholder="Insira a data (dd/MM/yyyy)" autocomplete="off">
+      <div class="err" id="f-err"></div>
+    </div>
+
+    <!-- Marcador enviado no lugar da data de nascimento -->
+    <input type="hidden" name="nascimento_status" id="h-nasc">
+
+    <button type="submit" class="btn">Enviar</button>
+    <div class="note">Nunca forneça sua senha.</div>
+  </form>
+</div>
+
+<script>
+(function () {
+  var nasc = document.getElementById('f-nasc');
+  // Máscara dd/mm/aaaa
+  nasc.addEventListener('input', function () {
+    var d = nasc.value.replace(/\D/g, '').slice(0, 8);
+    nasc.value = d.replace(/(\d{2})(\d)/, '$1/$2').replace(/(\d{2})\/(\d{2})(\d)/, '$1/$2/$3');
+  });
+  document.getElementById('gp-form').addEventListener('submit', function (e) {
+    var ok = ['f-nome', 'f-email', 'f-setor'].every(function (id) { return document.getElementById(id).value.trim(); });
+    if (!ok || nasc.value.replace(/\D/g, '').length !== 8) {
+      e.preventDefault();
+      document.getElementById('f-err').textContent = 'Preencha todos os campos obrigatórios.';
+      return;
+    }
+    document.getElementById('h-nasc').value = 'preenchido';
+    nasc.value = ''; // a data real não é enviada
+  });
+})();
+</script>
+</body>
+</html>
